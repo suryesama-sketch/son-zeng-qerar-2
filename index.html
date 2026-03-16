@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Son Zəng 2026 - Gələcək Qərarın</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --light: #f5f5f7;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%);
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Login Section */
+        .login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .login-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffed4e 100%);
+            color: var(--primary);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .allowed-names {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .names-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .name-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Main App */
+        .hidden { display: none !important; }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        .logout-btn {
+            margin-left: 1rem;
+            color: var(--gold);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Voters Section */
+        .voters-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .voters-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .voter-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            animation: fadeIn 0.5s;
+            border-left: 4px solid var(--gold);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Already Voted */
+        .already-voted {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(255, 215, 0, 0.2) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Voting Grid */
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .vote-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .vote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .vote-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .intro h1 { font-size: 2rem; }
+            .voting-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Login -->
+    <div id="loginSection" class="login-section">
+        <div class="login-box">
+            <div class="login-icon">🎓</div>
+            <h1 class="login-title">Son Zəng 2026</h1>
+            <p style="margin-bottom: 2rem; opacity: 0.8;">Səs vermək üçün adınızı daxil edin</p>
+            
+            <input type="text" id="nameInput" class="name-input" placeholder="Adınızı yazın..." autocomplete="off">
+            <button class="login-btn" onclick="login()">Daxil Ol</button>
+            
+            <div id="errorMsg" class="error-msg"></div>
+            
+            <div class="allowed-names">
+                <h4>✅ İcazəli Adlar</h4>
+                <div class="names-list" id="namesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <header>
+            <div class="user-info">
+                👋 <span id="currentUser"></span>
+                <span class="logout-btn" onclick="logout()">(Çıxış)</span>
+            </div>
+            <div class="logo">🎓 Son Zəng 2026</div>
+            <div style="opacity: 0.8; margin-top: 0.5rem;">Gələcəyinə Yol Qərarı</div>
+        </header>
+
+        <div class="container">
+            <!-- Voters List -->
+            <div class="voters-section">
+                <h3>🗳️ Real-time Səs Verənlər (<span id="voterCount">0</span>)</h3>
+                <div class="voters-grid" id="votersList"></div>
+            </div>
+
+            <!-- Already Voted -->
+            <div id="alreadyVotedMsg" class="already-voted hidden">
+                <h2>✅ Siz Artıq Səs Vermisiniz!</h2>
+                <p style="margin-top: 1rem; font-size: 1.2rem;">Sizin seçiminiz: <span id="myChoice"></span></p>
+            </div>
+
+            <!-- Voting -->
+            <div id="votingSection">
+                <div class="intro">
+                    <h1>Məzun Olduqdan Sonra Nə Etməyi Planlaşdırırsan?</h1>
+                    <p style="opacity: 0.8; margin-top: 1rem;">Hər kəsin səsi real-time görünür!</p>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalVotes">0</span>
+                        <div>Ümumi Səs</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2026</span>
+                        <div>Məzun İli</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="onlineCount">0</span>
+                        <div>Online</div>
+                    </div>
+                </div>
+
+                <div class="voting-grid">
+                    <div class="vote-card" onclick="vote('university')">
+                        <span class="card-icon">🎓</span>
+                        <h3 class="card-title">Ali Təhsil</h3>
+                        <p>Universitetə daxil olub akademik bilikləri dərinləşdirmək.</p>
+                        <button class="vote-btn">Seç</button>
+                    </div>
+
+                    <div class="vote-card" onclick="vote('work')">
+                        <span class="card-icon">💼</span>
+                        <h3 class="card-title">Dərhal İş</h3>
+                        <p>Praktiki təcrübə qazanmaq və karyeraya erkən başlamaq.</p>
+                        <button class="vote-btn">Seç</button>
+                    </div>
+
+                    <div class="vote-card" onclick="vote('travel')">
+                        <span class="card-icon">✈️</span>
+                        <h3 class="card-title">Səyahət</h3>
+                        <p>Dünyanı gəzmək və yeni mədəniyyətlər öyrənmək.</p>
+                        <button class="vote-btn">Seç</button>
+                    </div>
+
+                    <div class="vote-card" onclick="vote('business')">
+                        <span class="card-icon">🚀</span>
+                        <h3 class="card-title">Öz Biznesin</h3>
+                        <p>Startap qurmaq və sahibkar olmaq.</p>
+                        <button class="vote-btn">Seç</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsSection" class="results-section">
+                <h2 style="text-align: center; font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 2rem;">📊 Nəticələr</h2>
+                <div id="resultsContainer"></div>
+                <button class="back-btn" onclick="showVoting()" style="display: block; margin: 2rem auto; padding: 1rem 3rem; background: transparent; border: 2px solid rgba(255, 255, 255, 0.3); color: white; border-radius: 50px; cursor: pointer;">↩ Geri</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getDatabase, ref, onValue, set, update, transaction, increment } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfivK-JgGXPhpG7yQUXmRhp_yLG8_tf5A",
+            authDomain: "son-zeng-2.firebaseapp.com",
+            databaseURL: "https://son-zeng-2-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "son-zeng-2",
+            storageBucket: "son-zeng-2.firebasestorage.app",
+            messagingSenderId: "631430095247",
+            appId: "1:631430095247:web:1d3ff7b0bf8fcc61eaabfa",
+            measurementId: "G-5NRWBTV2RQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // İcazəli adlar - MUSA ƏLAVƏ EDİLDİ
+        const allowedNames = [
+            'qehreman', 'rehman', 'anar', 'ferda', 'valide', 
+            'fuad', 'zeynal', 'zeyneb1', 'zeyneb2', 'aysel', 
+            'nermin', 'aytac', 'vahid', 'vaqif', 'rza', 
+            'zahire', 'taniverdi', 'eli', 'ruzzana', 'musa'
+        ];
+
+        const options = {
+            university: { icon: '🎓', title: 'Ali Təhsil', color: '#667eea' },
+            work: { icon: '💼', title: 'Dərhal İş', color: '#f5576c' },
+            travel: { icon: '✈️', title: 'Səyahət', color: '#4facfe' },
+            business: { icon: '🚀', title: 'Öz Biznesin', color: '#43e97b' }
+        };
+
+        let currentUser = null;
+
+        // Global funksiyalar
+        window.login = login;
+        window.logout = logout;
+        window.vote = vote;
+        window.showVoting = showVoting;
+
+        window.onload = function() {
+            showAllowedNames();
+            setupRealtimeListeners();
+            
+            const saved = sessionStorage.getItem('currentUser2026');
+            if (saved) {
+                currentUser = saved;
+                showMainApp();
+            }
+        };
+
+        function showAllowedNames() {
+            const container = document.getElementById('namesList');
+            allowedNames.forEach(name => {
+                const tag = document.createElement('span');
+                tag.className = 'name-tag';
+                tag.textContent = name;
+                container.appendChild(tag);
+            });
+        }
+
+        function setupRealtimeListeners() {
+            onValue(ref(database, 'voters'), (snapshot) => {
+                const voters = snapshot.val() || {};
+                updateVotersList(voters);
+            });
+
+            onValue(ref(database, 'votes'), (snapshot) => {
+                const votes = snapshot.val() || { university: 0, work: 0, travel: 0, business: 0 };
+                updateStats(votes);
+            });
+
+            onValue(ref(database, 'online'), (snapshot) => {
+                const online = snapshot.val() || 0;
+                document.getElementById('onlineCount').textContent = online;
+            });
+        }
+
+        function login() {
+            const input = document.getElementById('nameInput');
+            const error = document.getElementById('errorMsg');
+            const name = input.value.trim().toLowerCase();
+
+            if (!name) {
+                error.textContent = '❌ Ad daxil edin!';
+                error.style.display = 'block';
+                return;
+            }
+
+            if (!allowedNames.includes(name)) {
+                error.textContent = '❌ İcazəli ad deyil!';
+                error.style.display = 'block';
+                return;
+            }
+
+            // Firebase-də yoxla
+            onValue(ref(database, 'voters/' + name), (snapshot) => {
+                if (snapshot.exists()) {
+                    error.textContent = '❌ Bu ad artıq səs verib!';
+                    error.style.display = 'block';
+                } else {
+                    currentUser = name;
+                    sessionStorage.setItem('currentUser2026', name);
+                    error.style.display = 'none';
+                    
+                    transaction(ref(database, 'online'), (count) => (count || 0) + 1);
+                    
+                    showMainApp();
+                }
+            }, { onlyOnce: true });
+        }
+
+        function showMainApp() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('currentUser').textContent = currentUser;
+            
+            checkIfVoted();
+        }
+
+        function logout() {
+            transaction(ref(database, 'online'), (count) => Math.max(0, (count || 0) - 1));
+            
+            currentUser = null;
+            sessionStorage.removeItem('currentUser2026');
+            location.reload();
+        }
+
+        function checkIfVoted() {
+            onValue(ref(database, 'voters/' + currentUser), (snapshot) => {
+                if (snapshot.exists()) {
+                    const choice = snapshot.val().choice;
+                    document.getElementById('votingSection').classList.add('hidden');
+                    document.getElementById('alreadyVotedMsg').classList.remove('hidden');
+                    document.getElementById('myChoice').textContent = 
+                        options[choice].icon + ' ' + options[choice].title;
+                }
+            }, { onlyOnce: true });
+        }
+
+        function updateVotersList(voters) {
+            const container = document.getElementById('votersList');
+            const count = document.getElementById('voterCount');
+            
+            container.innerHTML = '';
+            const voterArray = Object.entries(voters);
+            count.textContent = voterArray.length;
+
+            voterArray.forEach(([name, data]) => {
+                const card = document.createElement('div');
+                card.className = 'voter-card';
+                card.innerHTML = `
+                    <span style="font-size: 1.5rem;">${options[data.choice].icon}</span>
+                    <span style="font-weight: 600;">${name}</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateStats(votes) {
+            const total = Object.values(votes).reduce((a, b) => a + b, 0);
+            document.getElementById('totalVotes').textContent = total;
+        }
+
+        function vote(choice) {
+            if (!currentUser) return;
+
+            onValue(ref(database, 'voters/' + currentUser), (snapshot) => {
+                if (snapshot.exists()) {
+                    alert('Artıq səs vermisiniz!');
+                    return;
+                }
+
+                const updates = {};
+                updates['voters/' + currentUser] = {
+                    choice: choice,
+                    time: new Date().toISOString()
+                };
+                updates['votes/' + choice] = increment(1);
+
+                update(ref(database), updates).then(() => {
+                    showResults(choice);
+                });
+            }, { onlyOnce: true });
+        }
+
+        function showResults(choice) {
+            document.getElementById('votingSection').classList.add('hidden');
+            document.getElementById('alreadyVotedMsg').classList.add('hidden');
+            document.getElementById('resultsSection').style.display = 'block';
+
+            onValue(ref(database, 'votes'), (snapshot) => {
+                const votes = snapshot.val() || {};
+                const total = Object.values(votes).reduce((a, b) => a + b, 0);
+                const container = document.getElementById('resultsContainer');
+                
+                container.innerHTML = '';
+                const sorted = Object.keys(votes).sort((a, b) => votes[b] - votes[a]);
+
+                sorted.forEach((key) => {
+                    const pct = total > 0 ? ((votes[key] / total) * 100).toFixed(1) : 0;
+                    const isMine = key === choice;
+                    const opt = options[key];
+
+                    container.innerHTML += `
+                        <div class="result-card" style="${isMine ? 'border: 2px solid gold;' : ''}">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2.5rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                                    ${opt.icon}
+                                </div>
+                                <div style="flex: 1;">
+                                    <h2>${opt.title} ${isMine ? '✨ Sizin Seçiminiz' : ''}</h2>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${pct}%; background: ${opt.color};"></div>
+                                    </div>
+                                    <div style="margin-top: 0.5rem; font-weight: 600;">
+                                        ${pct}% (${votes[key] || 0} səs)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }, { onlyOnce: true });
+        }
+
+        function showVoting() {
+            document.getElementById('resultsSection').style.display = 'none';
+            checkIfVoted();
+        }
+
+        window.onbeforeunload = function() {
+            if (currentUser) {
+                transaction(ref(database, 'online'), (count) => Math.max(0, (count || 0) - 1));
+            }
+        };
+
+        document.getElementById('nameInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>
